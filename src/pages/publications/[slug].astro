@@ -60,7 +60,9 @@ const scholarlyArticleJsonLd = {
     <meta name="citation_title" content={paper.title} />
     {cite.authors.map((author) => <meta name="citation_author" content={author} />)}
     <meta name="citation_publication_date" content={paper.year} />
-    <meta name="citation_conference_title" content={untex(cite.booktitle)} />
+    {cite.booktitle && <meta name="citation_conference_title" content={untex(cite.booktitle)} />}
+    {cite.journal && <meta name="citation_journal_title" content={untex(cite.journal)} />}
+    {cite.eprint && <meta name="citation_arxiv_id" content={cite.eprint} />}
     {cite.volume && <meta name="citation_volume" content={cite.volume} />}
     {firstPage && <meta name="citation_firstpage" content={firstPage} />}
     {lastPage && <meta name="citation_lastpage" content={lastPage} />}
@@ -96,14 +98,15 @@ const scholarlyArticleJsonLd = {
 
     </header>
 
-    <figure class="figure-frame paper-figure">
-      <PaperFigure name={paper.slug} />
-      {paper.figureCaption && (
+    {/* Papers without a hand-drawn figure (figureCaption unset) show only their animation. */}
+    {paper.figureCaption && (
+      <figure class="figure-frame paper-figure">
+        <PaperFigure name={paper.slug} />
         <figcaption>
           <strong>Figure.</strong> <span set:html={withTex(paper.figureCaption)} />
         </figcaption>
-      )}
-    </figure>
+      </figure>
+    )}
 
     {paper.video && (
       <figure class="figure-frame paper-video">

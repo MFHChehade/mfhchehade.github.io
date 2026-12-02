@@ -21,8 +21,11 @@ export type Citation = {
   authors: string[];
   /** Title with BibTeX brace protection, when it differs from the display title. */
   title?: string;
-  /** BibTeX-escaped (\&). */
-  booktitle: string;
+  /** BibTeX-escaped (\&). Conference papers only; journal papers set `journal`, preprints set `eprint`. */
+  booktitle?: string;
+  journal?: string;
+  /** arXiv identifier, for preprints. */
+  eprint?: string;
   series?: string;
   volume?: string;
   pages?: string;
@@ -77,7 +80,7 @@ export const topics: ResearchTopic[] = [
       "This direction focuses on making model behavior inspectable before learned components enter reliability-critical workflows.",
     role: "The guarantees",
     featured: "levis",
-    paperSlugs: ["levis", "neo-grid", "llm-grid-actions", "battery-control"],
+    paperSlugs: ["levis", "loop-opf", "neo-grid", "llm-grid-actions", "battery-control"],
   },
   {
     slug: "llm-decision-systems",
@@ -102,6 +105,8 @@ export const topics: ResearchTopic[] = [
     role: "A reliability-critical domain",
     featured: "neo-grid",
     paperSlugs: [
+      "loop-opf",
+      "gpu-unit-commitment",
       "llm-grid-actions",
       "carbon-aware-bems",
       "neo-grid",
@@ -149,6 +154,43 @@ export const publications: Publication[] = [
       authors: ["Chehade, Mohamad", "Bedi, Amrit Singh", "Chakraborty, Souradip", "Zhang, Amy", "Zhu, Hao"],
       title: "{TRAM}: Test-Time Risk Adaptation with Mixture of Agents",
       booktitle: "Advances in Neural Information Processing Systems",
+    },
+  },
+  {
+    slug: "gpu-unit-commitment",
+    title: "Evaluating a GPU-Enabled Solver for Scalable Unit Commitment in Large Power Grids",
+    shortTitle: "GPU Unit Commitment",
+    authors: "H. Sharadga, M. Chehade, J. Mohammadi",
+    venue: "IEEE Transactions on Industry Applications, 2026 (accepted)",
+    year: "2026",
+    shortVenue: "IEEE TIA",
+    type: "peer-reviewed",
+    summary:
+      "An evaluation of a GPU-enabled solver for large-scale unit commitment, with millions of variables and constraints on grids of up to 6,717 buses.",
+    contribution: [
+      "Solves the relaxed unit-commitment subproblems with PDHG on the GPU, giving crossover a better warm start.",
+      "Tests on 116 operating scenarios over 4,224-, 6,049-, and 6,717-bus grids with extended scheduling horizons.",
+      "Runs CPU and GPU solvers concurrently and stops at the first to converge, combining the strengths of both.",
+    ],
+    topics: ["power-systems-applications"],
+    video: {
+      src: "/videos/gpu-uc.mp4",
+      poster: "/videos/gpu-uc-poster.jpg",
+      thumb: "/videos/gpu-uc-thumb.mp4",
+      thumbPoster: "/videos/gpu-uc-thumb-poster.jpg",
+      label: "Animation of CPU and GPU solvers racing on unit-commitment problems of three grid sizes",
+      caption:
+        "Average solve time per scenario from the paper&rsquo;s tables, for each grid and scheduling horizon: a tuned 64-thread CPU solver against the GPU-enabled solver. For the 6,049-bus grid, CPU times are after the paper&rsquo;s spin/wait fix. The GPU is faster in 6 of 7 settings, up to 1.9&times;, with the same solution quality.",
+    },
+    links: [{ label: "arXiv", href: "https://arxiv.org/abs/2611.36685" }],
+    cite: {
+      key: "sharadga2026gpu",
+      authors: ["Sharadga, Hussein", "Chehade, Mohamad", "Mohammadi, Javad"],
+      title: "Evaluating a {GPU}-Enabled Solver for Scalable Unit Commitment in Large Power Grids",
+      journal: "IEEE Transactions on Industry Applications",
+      publisher: "IEEE",
+      eprint: "2611.36685",
+      url: "https://arxiv.org/abs/2611.36685",
     },
   },
   {
@@ -459,6 +501,44 @@ export const publications: Publication[] = [
       doi: "10.1109/NAPS61145.2024.10741791",
     },
   },
+  {
+    slug: "loop-opf",
+    title: "Loop-OPF: Solver-Informed Learning for Optimal Power Flow with Inference-Time Topology Adaptivity",
+    shortTitle: "Loop-OPF",
+    authors: "M. Chehade, H. Zhu",
+    venue: "arXiv preprint arXiv:2611.27013, 2026",
+    year: "2026",
+    shortVenue: "arXiv",
+    type: "preprint",
+    summary:
+      "A solver-informed neural network for DC optimal power flow whose layers are PDHG iterations, so its fixed-point output is optimal and feasible and it adapts to unseen outages without retraining.",
+    contribution: [
+      "Builds network layers from primal-dual hybrid gradient (PDHG) iterations, so the fixed point solves DC-OPF.",
+      "Learns PDHG step sizes self-supervised, without OPF solution labels, and trains as a deep equilibrium model.",
+      "Takes grid topology as an input to every layer, adapting to line and generator outages without retraining.",
+    ],
+    topics: ["power-systems-applications", "data-driven-reliability"],
+    video: {
+      src: "/videos/loopopf.mp4",
+      poster: "/videos/loopopf-poster.jpg",
+      thumb: "/videos/loopopf-thumb.mp4",
+      thumbPoster: "/videos/loopopf-thumb-poster.jpg",
+      label: "Animation of OPF error falling with PDHG iterations for learned and initial step sizes on four test networks",
+      caption:
+        "The paper&rsquo;s Fig. 3(a), drawn over the iteration count $K$: error after exactly $K$ PDHG iterations with learned versus initial step sizes, on 2,000 test samples per network. On IEEE 300, PEGASE 1354, and PEGASE 9241, learned step sizes reach the final accuracy with about half the iterations.",
+    },
+    links: [
+      { label: "arXiv", href: "https://arxiv.org/abs/2611.27013" },
+      { label: "code", href: "https://github.com/MFHChehade/loop-opf" },
+    ],
+    cite: {
+      key: "chehade2026loopopf",
+      authors: ["Chehade, Mohamad", "Zhu, Hao"],
+      title: "{Loop-OPF}: Solver-Informed Learning for Optimal Power Flow with Inference-Time Topology Adaptivity",
+      eprint: "2611.27013",
+      url: "https://arxiv.org/abs/2611.27013",
+    },
+  },
 ];
 
 export const peerReviewed = publications.filter((paper) => paper.type === "peer-reviewed");
@@ -474,9 +554,11 @@ export function getTopic(slug: string) {
 
 export function toBibtex(paper: Publication) {
   const c = paper.cite;
+  const entry = c.journal ? "article" : c.booktitle ? "inproceedings" : "misc";
   const fields = ([
     ["title", c.title ?? paper.title],
     ["author", c.authors.join(" and ")],
+    ["journal", c.journal],
     ["booktitle", c.booktitle],
     ["series", c.series],
     ["volume", c.volume],
@@ -484,11 +566,13 @@ export function toBibtex(paper: Publication) {
     ["publisher", c.publisher],
     ["year", paper.year],
     ["doi", c.doi],
+    ["eprint", c.eprint],
+    ["archivePrefix", c.eprint && "arXiv"],
     ["url", c.url],
   ] as const).filter(([, value]) => value);
   const width = Math.max(...fields.map(([name]) => name.length));
   const body = fields.map(([name, value]) => `  ${name.padEnd(width)} = {${value}}`).join(",\n");
-  return `@inproceedings{${c.key},\n${body}\n}`;
+  return `@${entry}{${c.key},\n${body}\n}`;
 }
 
 /** BibTeX field text as plain text, for meta tags. */

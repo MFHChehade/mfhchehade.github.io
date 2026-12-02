@@ -2,6 +2,9 @@
 import Layout from '../layouts/Layout.astro';
 import PublicationEntry from '../components/PublicationEntry.astro';
 import { peerReviewed, preprints } from '../data/research';
+
+const journalPapers = peerReviewed.filter((paper) => paper.cite.journal);
+const conferencePapers = peerReviewed.filter((paper) => !paper.cite.journal);
 ---
 
 <Layout
@@ -11,15 +14,24 @@ import { peerReviewed, preprints } from '../data/research';
   <header class="page-heading">
     <h1>Publications</h1>
     <p>
-      Peer-reviewed publications in reliable machine learning, reinforcement learning,
+      Peer-reviewed publications and preprints in reliable machine learning, reinforcement learning,
       LLMs, optimization, and power systems applications.
     </p>
   </header>
 
+  {journalPapers.length > 0 && (
+    <section class="section">
+      <h2>Journal papers</h2>
+      <div class="publication-list">
+        {journalPapers.map((paper) => <PublicationEntry paper={paper} />)}
+      </div>
+    </section>
+  )}
+
   <section class="section">
     <h2>Conference papers</h2>
     <div class="publication-list">
-      {peerReviewed.map((paper) => <PublicationEntry paper={paper} />)}
+      {conferencePapers.map((paper) => <PublicationEntry paper={paper} />)}
     </div>
   </section>
 
