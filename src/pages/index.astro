@@ -11,7 +11,7 @@ const researchThemes = topics.map((topic) => ({
   count: getTopicPapers(topic.slug).length,
 }));
 
-const selectedPublications = ["tram", "levis", "sitalign"]
+const selectedPublications = ["tram", "loop-opf", "levis", "sitalign"]
   .map((slug) => getPublication(slug))
   .filter((paper) => paper !== undefined);
 ---
