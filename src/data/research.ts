@@ -224,6 +224,7 @@ export const publications: Publication[] = [
     links: [
       { label: "IEEE Xplore", href: "https://doi.org/10.1109/PESGM58988.2026.11693462" },
       { label: "arXiv", href: "https://arxiv.org/abs/2602.15350" },
+      { label: "PDF (extended version)", href: "/LLM-Grid-Actions-Extended.pdf" },
     ],
     cite: {
       key: "chehade2026finetuning",
