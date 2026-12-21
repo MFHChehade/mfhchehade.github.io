@@ -148,3 +148,17 @@
   color: var(--ink);
   font-weight: 600;
 }
+
+.explorer .fig [data-part] { cursor: pointer; }
+.explorer .fig .selected text { font-weight: 650; }
+.explorer .fig .selected circle:has(title) { stroke: var(--f-ink); stroke-width: 2.4px; }
+.explorer .fig text { paint-order: stroke; stroke: var(--f-bg); stroke-width: 2.2px; stroke-linejoin: round; }
+@media screen {
+  .explorer .fig .dim { opacity: .28; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .explorer .fig [data-part] { transition: opacity .18s ease; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pub-thumb:hover { transform:none }
+}
