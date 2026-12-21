@@ -37,7 +37,7 @@ for (let x = 20; x <= 62; x += 0.5) {
     if (r > ball.r) ball = { x, y, r };
   }
 }
-const ballR = ball.r - 3.2;
+const ballR = ball.r;
 const tangent = region
   .map((a, i) => {
     const b = region[(i + 1) % region.length];
@@ -62,7 +62,7 @@ const lines = [["a", "b"], ["b", "c"], ["a", "d"], ["b", "e"], ["c", "e"], ["d",
   {name === "risk-aware-learning" && (
     <>
       <path d={`M${pts(tail).replace(/ /g, "L")}Z`} class="f-orange" />
-      <line x1={xv} y1={dy(xv) - 6} x2={xv} y2={base} class="ln-muted dash" style="stroke-width:1.8" />
+      <line x1={xv} y1={dy(xv) - 10} x2={xv} y2={base} class="ln-muted dash" style="stroke-width:1.8" />
       <polyline points={pts(curve)} class="ln" style="stroke-width:2.8" />
       <line x1={x0} y1={base} x2={x1} y2={base} class="ln" style="stroke-width:2.8" />
     </>
@@ -84,13 +84,14 @@ const lines = [["a", "b"], ["b", "c"], ["a", "d"], ["b", "e"], ["c", "e"], ["d",
       <line x1="19" y1="28.5" x2="35" y2="28.5" class="ln-muted" style="stroke-width:2.6" />
       <path d="M53 25C62 25 64 32 62 42" class="ln" style="stroke-width:2.2" />
       <path d="M57.6 39.6L62 46.4L66.2 39.8Z" class="head" />
-      <rect x="39" y="50" width="31" height="20" rx="3" class="ln-muted dash" style="stroke-width:1.8" />
+      <rect x="39" y="50" width="31" height="20" rx="3" class="w-orange s-orange" style="stroke-width:1.8" />
       <circle cx="56" cy="60" r="5" class="f-orange" />
     </>
   )}
 
   {name === "power-systems-applications" && (
     <>
+      <polyline points="20,22 46,14 44,45 63,62" class="s-orange" fill="none" opacity=".3" stroke-width="8" stroke-linejoin="round" />
       {lines.map(([p, q]) => (
         <line x1={bus[p][0]} y1={bus[p][1]} x2={bus[q][0]} y2={bus[q][1]} class="ln" style="stroke-width:2.4" />
       ))}

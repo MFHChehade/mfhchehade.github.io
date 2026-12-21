@@ -43,24 +43,28 @@ const mixed = (cx: number, text: string, size: number, tex: string, texSize: num
   aria-label="Ordinal optimization for microgrid sizing: many candidate sizings are ranked with a cheap, crude model; only the top s are evaluated exactly; the best of those is a good-enough design with high probability."
 >
 
+  <g data-part="0">
   <!-- N candidates -->
   {grid.map(([x, y]) => <rect x={x} y={y} width="12" height="12" rx="2.5" class="f-gray" opacity="0.6"></rect>)}
-
+  </g>
+  <g data-part="1">
   <!-- crude ranking: order matters, not exact values -->
   {ranked.map((w, i) => (
     <rect x="176" y={46 + i * 11.5} width={w} height="7" rx="2" class={i < topS ? "f-orange" : "f-gray"} opacity={i < topS ? 1 : 0.6}></rect>
   ))}
   <line x1="172" y1="46" x2="172" y2="149" class="rule"></line>
-
+  </g>
+  <g data-part="2">
   <!-- exact evaluation of the selected few -->
   {[0, 1, 2].map((i) => (
     <rect x="390" y={50 + i * 32} width="24" height="24" rx="4" class="w-orange s-orange" stroke-width="1.6"></rect>
   ))}
-
+  </g>
+  <g data-part="3">
   <!-- the chosen design -->
   <rect x="552" y="72" width="44" height="44" rx="7" class="f-orange"></rect>
   <path d="M563 94 l8 8 l15 -17" fill="none" stroke="var(--f-bg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
-
+  </g>
   {arrows.map((a) => (
     <g>
       <line x1={a.x1} y1="96" x2={a.x2 - 6} y2="96" class="ln"></line>
@@ -79,8 +83,8 @@ const mixed = (cx: number, text: string, size: number, tex: string, texSize: num
     </g>
   ))}
 
-  {columns.map((c) => (
-    <g>
+  {columns.map((c, i) => (
+    <g data-part={i}>
       <text x={c.cx} y="184" class="t-sm t-b" text-anchor="middle">{c.title}</text>
       {c.subHead || c.subTail ? (() => {
         const tex = (c.subHead ?? c.subTail) as string;

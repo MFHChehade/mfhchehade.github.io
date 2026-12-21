@@ -68,6 +68,7 @@ const obstacles = [
   <text x="178" y="13" class="t-b">(b) Deployment-time composition</text>
   <text x="178" y="33" class="t-sm t-muted">a new hazard is specified; no weight updates</text>
 
+  <g data-part="0">
   <!-- (a) Source library: one risk-neutral policy per panel -->
   {sources.map((s, i) => (
     <g transform={`translate(0 ${44 + i * 88})`}>
@@ -80,7 +81,7 @@ const obstacles = [
       <Tex tex={`${PI}_${s.name}`} x={s.label[0]} y={s.label[1]} size={15} />
     </g>
   ))}
-
+  </g>
   <!-- library feeds deployment -->
   <line x1="156" y1="172" x2="168" y2="172" class="ln"></line>
   <polygon points="173,172 165,167.5 165,176.5" class="head"></polygon>
@@ -102,12 +103,14 @@ const obstacles = [
   <Tex tex={HAZARD} x={400} y={153} size={19} anchor="middle" />
   <text x="454" y="112" class="t-sm t-muted">new hazard</text>
 
+  <g data-part="1">
   <!-- what a single source would do: keep pi_1 and walk into the hazard -->
   <path d="M304 240 C 344 222, 384 170, 412 76" class="ln-muted dash s-blue" stroke-width="1.8"></path>
   <circle cx="412" cy="76" r="3.4" class="f-bg s-blue" stroke-width="1.6"></circle>
   <text x="466" y="73" class="t-sm t-muted" text-anchor="end">keeping</text>
   <Tex tex={`${PI}_1`} x={469} y={73} size={13} tone="muted" />
-
+  </g>
+  <g data-part="2">
   <!-- TRAM's path: pi_1 -> pi_2 -> pi_3 -->
   <path d="M206 262 C 240 258, 274 250, 304 240" class="path s-blue"></path>
   <path d="M304 240 C 352 272, 430 272, 478 246" class="path s-pink"></path>
@@ -128,5 +131,5 @@ const obstacles = [
 
   <circle cx="600" cy="78" r="5" class="dot"></circle>
   <text x="590" y="74" class="t-sm" text-anchor="end">goal</text>
-
-</svg>
+  </g>
+  </svg>

@@ -43,6 +43,7 @@ const tex = {
   <text x="0" y="13" class="t-b">Physical feeder</text>
   <text x="252" y="13" class="t-b">NEO-Grid: a neural digital twin</text>
 
+  <g data-part="0">
   <!-- Physical feeder and its local volt-var control -->
   <rect class="panel" x="0" y="24" width="232" height="266" rx="7"></rect>
   <line x1="23" y1="62" x2="214" y2="62" class="ln" stroke-width="1.4"></line>
@@ -73,7 +74,8 @@ const tex = {
   <Tex tex={tex.qScalar} x={112} y={200} size={14} anchor="end" />
   <Tex tex={tex.qBar} x={128} y={209} size={12} tone="muted" />
   <Tex tex={tex.qBarNeg} x={112} y={265} size={12} tone="muted" anchor="end" />
-
+  </g>
+  <g data-part="1">
   <!-- Neural twin: the same loop, learned -->
   <rect class="panel" x="252" y="24" width="388" height="266" rx="7"></rect>
 
@@ -93,7 +95,8 @@ const tex = {
   <line x1="394" y1="190" x2="394" y2="131" class="s-orange" stroke-width="2" stroke-linecap="round"></line>
   <polygon points="394,124 389.5,132 398.5,132" class="f-orange"></polygon>
   <Tex tex={tex.qg} x={403} y={161} size={15} />
-
+  </g>
+  <g data-part="2">
   <!-- The loop is solved as one equilibrium -->
   <polyline points="448,81 456,81 456,233 448,233" class="ln-muted" stroke-width="1.3"></polyline>
   <line x1="456" y1="157" x2="468" y2="157" class="ln"></line>
@@ -110,4 +113,5 @@ const tex = {
   <path d="M493 220 l4 4 l8 -9" class="ln s-green" stroke-width="2"></path>
   <text x="512" y="225" class="t-sm">constant memory</text>
   <text x="512" y="241" class="t-xs t-muted">footprint</text>
-</svg>
+  </g>
+  </svg>

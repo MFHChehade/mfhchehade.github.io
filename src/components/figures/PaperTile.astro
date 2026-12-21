@@ -17,11 +17,10 @@ const video = getPublication(name)?.video;
     class="thumb-video"
     src={video.thumb}
     poster={video.thumbPoster}
-    autoplay
     muted
     loop
     playsinline
-    preload="metadata"
+    preload="none"
     aria-hidden="true"
     data-motion
   ></video>
@@ -30,13 +29,25 @@ const video = getPublication(name)?.video;
 )}
 
 <script>
-  // Respect reduced-motion settings: keep the poster frame instead of looping.
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    document.querySelectorAll<HTMLVideoElement>("video[data-motion]").forEach((v) => {
-      v.removeAttribute("autoplay");
-      v.pause();
-    });
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const visible = new Set<HTMLVideoElement>()
+  function sync() {
+    for (const v of visible) {
+      if (document.hidden || reduced.matches) v.pause()
+      else v.play().catch(() => {})
+    }
   }
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const v = entry.target as HTMLVideoElement
+      if (entry.intersectionRatio >= .25) visible.add(v)
+      else { visible.delete(v); v.pause() }
+    }
+    sync()
+  }, { threshold: [0,.25] })
+  document.querySelectorAll('video[data-motion]').forEach(tile => observer.observe(tile))
+  reduced.addEventListener('change', sync)
+  document.addEventListener('visibilitychange', sync)
 </script>
 
 <style>
