@@ -9,6 +9,8 @@ import CarbonBems from "./CarbonBems.astro";
 import Battery from "./Battery.astro";
 import Boost from "./Boost.astro";
 
+import guides from './guides.json'
+const steps = guides[Astro.props.name as keyof typeof guides] || []
 interface Props {
   name: string;
 }
@@ -27,4 +29,69 @@ const registry: Record<string, (props: Record<string, never>) => unknown> = {
 const Figure = registry[Astro.props.name];
 ---
 
-{Figure && <Figure />}
+{Figure && (
+  <div class="explorer">
+    <div class="explore-tools" hidden>
+      <div role="group" aria-label="Highlight part of the figure">
+        <button type="button" data-index="-1" aria-pressed="true">All</button>
+        {steps.map(([label, note], index) => (
+          <button type="button" data-index={index} data-note={note} aria-pressed="false">{label}</button>
+        ))}
+      </div>
+      <button type="button" data-zoom aria-pressed="false">Zoom in</button>
+    </div>
+    <div class="canvas"><Figure /></div>
+    <div class="reading" role="status"></div>
+  </div>
+)}
+<script>
+  document.querySelectorAll<HTMLElement>('.explorer').forEach(root => {
+    const canvas = root.querySelector<HTMLElement>('.canvas')!
+    const note = root.querySelector<HTMLElement>('.reading')!
+    const zoom = root.querySelector<HTMLButtonElement>('[data-zoom]')!
+    const marks = [...canvas.querySelectorAll<SVGGraphicsElement>('[data-part]')]
+    const options = [...root.querySelectorAll<HTMLButtonElement>('[data-index]')]
+    function center() {
+      const active = marks.find(m => m.classList.contains('selected'))
+      const box = (active || canvas.querySelector('svg')!).getBoundingClientRect()
+      canvas.scrollLeft += box.left + box.width/2 - canvas.getBoundingClientRect().left - canvas.clientWidth/2
+    }
+    function choose(button: HTMLButtonElement) {
+      const id = button.dataset.index
+      for (const m of marks) {
+        m.classList.toggle('dim', id !== '-1' && m.dataset.part !== id)
+        m.classList.toggle('selected', m.dataset.part === id)
+      }
+      options.forEach(b => b.setAttribute('aria-pressed', String(button === b)))
+      note.textContent = button.dataset.note || ''
+      center()
+    }
+    options.forEach(b => b.onclick = () => choose(b))
+    marks.forEach(m => m.onclick = () => choose(options[m.classList.contains('selected') ? 0 : Number(m.dataset.part)+1]))
+    zoom.onclick = () => {
+      const on = canvas.classList.toggle('zoomed')
+      zoom.setAttribute('aria-pressed',String(on))
+      zoom.textContent = on ? 'Fit width' : 'Zoom in'
+      canvas.tabIndex = on ? 0 : -1
+      center()
+    }
+    root.querySelector<HTMLElement>('.explore-tools')!.hidden = false
+  })
+</script>
+<style>
+  .explorer { min-width:0 }
+  .explore-tools:not([hidden]), [role=group] { display:flex; flex-wrap:wrap; gap:.25rem; align-items:center }
+  .explore-tools { justify-content:space-between; margin-bottom:.8rem }
+  button { font: 600 .83rem/1.25 var(--sans); border:1px solid transparent; background:none; color:var(--muted); border-radius:6px; min-height:36px; padding:.4rem .6rem; cursor:pointer }
+  button:hover, [data-zoom] { color:var(--blue); border-color:var(--blue-line) }
+  [aria-pressed=true] { background:var(--blue); color:var(--on-accent) }
+  .canvas { overflow:auto; padding:5px; scrollbar-width:thin }
+  .zoomed :global(svg.fig) { width:max(165%, 680px); max-width:none }
+  .reading:not(:empty) { color:var(--ink); background:var(--blue-soft); border-left:3px solid var(--blue); padding:.7rem .9rem; font-size:.93rem; line-height:1.5; margin-top:.65rem }
+  @media(max-width:560px){
+    .explore-tools:not([hidden]) {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}
+    button { font-size:.78rem; padding:.4rem .43rem; min-height:38px }
+    [role=group] {gap:0}
+  }
+  @media print { .explore-tools:not([hidden]) {display:none} .zoomed :global(svg.fig){width:100%} }
+</style>

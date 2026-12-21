@@ -1,0 +1,134 @@
+{
+  "tram": [
+    [
+      "Sources",
+      "Three policies learn different routes before the new hazard appears."
+    ],
+    [
+      "One policy",
+      "Following the dashed route from state 2 would lead straight into the hazard."
+    ],
+    [
+      "TRAM",
+      "At states 2 and 3, a different policy wins after the risk penalty is subtracted. The solid route reaches the goal."
+    ]
+  ],
+  "levis": [
+    [
+      "LEVIS-α",
+      "The two black points show where the large verified ball meets the boundary."
+    ],
+    [
+      "LEVIS-β",
+      "Smaller verified balls extend coverage into the narrow part of the region."
+    ],
+    [
+      "Network",
+      "The network maps each input in the verified region to the safe side of the output boundary."
+    ]
+  ],
+  "battery-control": [
+    [
+      "Buy",
+      "The building can meet demand directly from the grid at the current price."
+    ],
+    [
+      "Charge",
+      "A positive action stores energy for later."
+    ],
+    [
+      "Discharge",
+      "A negative action lets the battery supply part of the building’s demand."
+    ],
+    [
+      "Control",
+      "MPC plans with a forecast. The learned policy chooses an action from the state it observes."
+    ]
+  ],
+  "boost": [
+    [
+      "Candidates",
+      "Each dot represents a possible combination of solar and battery capacity."
+    ],
+    [
+      "Ranking",
+      "A cheap model screens every candidate. What matters here is the order of the scores."
+    ],
+    [
+      "Shortlist",
+      "Only the top candidates go through the expensive evaluation."
+    ],
+    [
+      "Selection",
+      "The best design on the shortlist is likely to be good enough, though it may miss the global optimum."
+    ]
+  ],
+  "neo-grid": [
+    [
+      "Feeder",
+      "Inverters respond to local voltages. Their reactive power changes those same voltages."
+    ],
+    [
+      "Neural twin",
+      "Two networks model the feedback between power flow and inverter control."
+    ],
+    [
+      "Equilibrium",
+      "At the fixed point, applying the two maps again leaves the voltages unchanged."
+    ]
+  ],
+  "llm-grid-actions": [
+    [
+      "SFT",
+      "The model first imitates switching plans from a DC optimization model."
+    ],
+    [
+      "DPO",
+      "AC power flow reveals voltage problems. Comparing pairs of plans teaches the model which one to prefer."
+    ],
+    [
+      "Best-of-N",
+      "At inference, the model proposes several plans. The evaluation selects the best feasible one within budget."
+    ]
+  ],
+  "sitalign": [
+    [
+      "Helpfulness",
+      "65.3% helpfulness and 46.6% harmlessness. This option misses the threshold by 3.4 points."
+    ],
+    [
+      "Harmlessness",
+      "45.3% helpfulness and 70.3% harmlessness. This option scores highest on harmlessness alone."
+    ],
+    [
+      "MOD",
+      "46.3% helpfulness and 68.3% harmlessness. MOD clears the threshold."
+    ],
+    [
+      "SITAlign",
+      "68.3% helpfulness and 65.3% harmlessness. SITAlign gains 22 helpfulness points over MOD while clearing the threshold."
+    ]
+  ],
+  "carbon-aware-bems": [
+    [
+      "$0/t",
+      "About $652.73 and 20.47 tonnes of CO₂ per day. Cost is lowest here."
+    ],
+    [
+      "$10/t",
+      "About $659.04 and 16.62 tonnes of CO₂ per day. This first tax increment accounts for most of the emissions reduction."
+    ],
+    [
+      "$20/t",
+      "About $660.29 and 16.21 tonnes of CO₂ per day. Emissions fall another 0.41 tonnes per day."
+    ],
+    [
+      "$30/t",
+      "About $662.61 and 16.12 tonnes of CO₂ per day. Compared with zero tax, emissions fall by 21% at 1.5% higher energy cost."
+    ],
+    [
+      "Baseline",
+      "Without energy management, daily cost is about $676.78 and emissions are 20.30 tonnes of CO₂."
+    ]
+  ]
+}

@@ -45,9 +45,10 @@ const lines = [
   <text x="50" y="72" class="t-b t-lg" text-anchor="middle">LLM</text>
   <text x="50" y="92" class="t-xs t-muted" text-anchor="middle">instruction-tuned</text>
 
-  {stages.map((s) => (
-    <g>
+  {stages.map((s, i) => (
+    <g data-part={i}>
       <rect class="card" x={s.x} y="40" width="116" height="70" rx="9"></rect>
+      <path d={`M${s.x+13} 41 h90`} class={["s-blue", "s-green", "s-orange"][i]} stroke-width="3" stroke-linecap="round"></path>
       {s.titleTex ? (
         <>
           <text x={s.x + 58 + texWidth(s.titleTex, 16) / 2} y="72" class="t-b t-lg" text-anchor="end">{s.title}</text>
@@ -72,8 +73,8 @@ const lines = [
   ))}
 
   <!-- Row 2: what supervises each stage -->
-  {signals.map((s) => (
-    <g>
+  {signals.map((s, i) => (
+    <g data-part={i}>
       <line x1={s.x + 58} y1="160" x2={s.x + 58} y2="121" class="s-green" stroke-width="2" stroke-linecap="round"></line>
       <polygon points={`${s.x + 58},114 ${s.x + 53.5},122 ${s.x + 62.5},122`} class="f-green"></polygon>
       <rect class="panel" x={s.x} y="164" width="116" height="58" rx="8"></rect>

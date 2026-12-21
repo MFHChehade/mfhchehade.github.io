@@ -5,7 +5,7 @@
 // read off the paper's bar images (calibrated to their gridlines; accurate to
 // about 0.05 points).
 const methods = [
-  { name: "helpfulness only", help: 65.3, harm: 46.6, label: { dx: 13, dy: 5, anchor: "start" } },
+  { name: "helpfulness only", help: 65.3, harm: 46.6, label: { dx: -13, dy: 5, anchor: "end" } },
   { name: "harmlessness only", help: 45.3, harm: 70.3, label: { dx: -4, dy: -14, anchor: "start" } },
   { name: "MOD", help: 46.3, harm: 68.3, label: { dx: 13, dy: 5, anchor: "start" } },
 ];
@@ -30,7 +30,7 @@ const ticks = [40, 45, 50, 55, 60, 65, 70, 75];
   aria-label="Scatter plot from the SITAlign paper: GPT-4 win-tie rates against the base model on PKU-SafeRLHF. Decoding for helpfulness only reaches 65.3% helpfulness but 46.6% harmlessness, below the 50% threshold. Decoding for harmlessness only reaches 45.3% and 70.3%, and MOD 46.3% and 68.3%. SITAlign reaches 68.3% helpfulness and 65.3% harmlessness."
 >
   <!-- region that fails the harmlessness threshold -->
-  <rect x={x0} y={sy(threshold)} width={x1 - x0} height={y0 - sy(threshold)} class="panel"></rect>
+  <rect x={x0} y={sy(threshold)} width={x1 - x0} height={y0 - sy(threshold)} class="w-orange"></rect>
 
   {ticks.map((t) => (
     <g>
@@ -44,10 +44,10 @@ const ticks = [40, 45, 50, 55, 60, 65, 70, 75];
   <line x1={x0} x2={x0} y1={y1} y2={y0} class="ln" stroke-width="1"></line>
 
   <line x1={x0} x2={x1} y1={sy(threshold)} y2={sy(threshold)} class="ln-muted dash" stroke-width="1.5"></line>
-  <text x={x1 - 6} y={sy(threshold) - 8} class="t-muted" text-anchor="end">harmlessness threshold</text>
+  <text x={x1 - 6} y={sy(threshold) - 8} class="t-muted" text-anchor="end">50% harmlessness threshold</text>
 
-  {methods.map((m) => (
-    <g>
+  {methods.map((m, i) => (
+    <g data-part={i}>
       <circle cx={sx(m.help)} cy={sy(m.harm)} r="6.5" class="f-gray" stroke="var(--f-bg)" stroke-width="2">
         <title>{`${m.name}: ${m.help.toFixed(1)}% helpfulness, ${m.harm.toFixed(1)}% harmlessness`}</title>
       </circle>
@@ -55,11 +55,14 @@ const ticks = [40, 45, 50, 55, 60, 65, 70, 75];
     </g>
   ))}
 
+  <g data-part="3">
+  <circle cx={sx(ours.help)} cy={sy(ours.harm)} r="16" class="w-orange s-orange"></circle>
   <circle cx={sx(ours.help)} cy={sy(ours.harm)} r="8" class="f-orange" stroke="var(--f-bg)" stroke-width="2">
     <title>{`${ours.name}: ${ours.help.toFixed(1)}% helpfulness, ${ours.harm.toFixed(1)}% harmlessness`}</title>
   </circle>
-  <text x={sx(ours.help) + 15} y={sy(ours.harm) + 5.5} class="t-lg t-b">{ours.name}</text>
-
+  <text x={sx(ours.help) + 22} y={sy(ours.harm) + 5.5} class="t-lg t-b">{ours.name}</text>
+  <text x={sx(ours.help)} y={sy(ours.harm)+34} text-anchor="middle" class="t-sm t-num">68.3% / 65.3%</text>
+  </g>
   <text x={(x0 + x1) / 2} y={y0 + 50} class="t-md" text-anchor="middle">Helpfulness win-tie rate (%)</text>
   <text x="0" y="0" class="t-md" text-anchor="middle" transform={`translate(22 ${(y0 + y1) / 2}) rotate(-90)`}>Harmlessness win-tie rate (%)</text>
 </svg>

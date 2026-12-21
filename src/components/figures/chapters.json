@@ -1,0 +1,244 @@
+{
+  "tram": [
+    {
+      "time": 0,
+      "name": "One policy",
+      "note": "A hazard appears after the three policies have been trained."
+    },
+    {
+      "time": 4,
+      "name": "Score",
+      "note": "At each state, TRAM picks the highest remaining score."
+    },
+    {
+      "time": 8,
+      "name": "Switch",
+      "note": "The hazard cuts the score of policy 1 at the second state."
+    },
+    {
+      "time": 12,
+      "name": "Reach the goal",
+      "note": "TRAM changes which policy acts. All three stay frozen."
+    }
+  ],
+  "levis": [
+    {
+      "time": 0,
+      "name": "Grow",
+      "note": "Every point inside the ball satisfies the output condition."
+    },
+    {
+      "time": 3,
+      "name": "Probe",
+      "note": "Find the opposite boundary and two perpendicular hits."
+    },
+    {
+      "time": 6,
+      "name": "Recenter",
+      "note": "Repeat the search from the new center."
+    },
+    {
+      "time": 14,
+      "name": "Contact",
+      "note": "The radius has stabilized in this example."
+    }
+  ],
+  "sitalign": [
+    {
+      "time": 0,
+      "name": "Helpfulness",
+      "note": "The chosen tokens lead below the harmlessness threshold."
+    },
+    {
+      "time": 4,
+      "name": "Harmlessness",
+      "note": "The response clears the threshold but gives up helpfulness."
+    },
+    {
+      "time": 8,
+      "name": "Filter tokens",
+      "note": "At each step, take the most helpful option above the line."
+    },
+    {
+      "time": 14,
+      "name": "Compare",
+      "note": "Its path also ends farthest right in this example."
+    }
+  ],
+  "gpu-uc": [
+    {
+      "time": 0,
+      "name": "Race",
+      "note": "Each pair shows average solve time. Shorter is faster."
+    },
+    {
+      "time": 4,
+      "name": "Exception",
+      "note": "On 4,224 buses over 18 steps, it finishes in 1.37 minutes."
+    },
+    {
+      "time": 8,
+      "name": "Largest gain",
+      "note": "The GPU cuts the average from 19.70 to 10.19 minutes."
+    },
+    {
+      "time": 11,
+      "name": "Compare",
+      "note": "The two solvers achieve the same solution quality."
+    }
+  ],
+  "gpu-uc-pipeline": [
+    {
+      "time": 0,
+      "name": "Relaxation",
+      "note": "The barrier method gets a head start on GPU-based PDHG."
+    },
+    {
+      "time": 4,
+      "name": "Crossover",
+      "note": "Crossover runs on the CPU in both solvers."
+    },
+    {
+      "time": 9,
+      "name": "Finish",
+      "note": "Crossover takes about 109 seconds versus 325 seconds."
+    },
+    {
+      "time": 14,
+      "name": "Concurrent",
+      "note": "In concurrent mode, the slower run can stop at 314 seconds."
+    }
+  ],
+  "loopopf": [
+    {
+      "time": 0,
+      "name": "Measure",
+      "note": "Each marker is a measured RMSE. Lower is better."
+    },
+    {
+      "time": 4,
+      "name": "Separate",
+      "note": "The solid line uses learned step sizes in PDHG."
+    },
+    {
+      "time": 8,
+      "name": "Plateau",
+      "note": "On the uncongested 2,869-bus case the curves nearly agree."
+    },
+    {
+      "time": 11,
+      "name": "Result",
+      "note": "The highlighted points mark comparable final accuracy."
+    }
+  ],
+  "boost": [
+    {
+      "time": 0,
+      "name": "Screen",
+      "note": "A linear program estimates the energy cost of each design."
+    },
+    {
+      "time": 4,
+      "name": "Rank",
+      "note": "The ranking determines which designs get a closer look."
+    },
+    {
+      "time": 8,
+      "name": "Verify",
+      "note": "A mixed-integer model checks the cost of each finalist."
+    },
+    {
+      "time": 12,
+      "name": "Select",
+      "note": "Here it matches the winner from an exhaustive search."
+    }
+  ],
+  "llm-grid": [
+    {
+      "time": 0,
+      "name": "Normal flow",
+      "note": "The moving dots trace active connections."
+    },
+    {
+      "time": 3,
+      "name": "Shutoff",
+      "note": "One remaining line overloads and a bus loses load."
+    },
+    {
+      "time": 7,
+      "name": "Proposal",
+      "note": "Both switches change the routes available to power."
+    },
+    {
+      "time": 11,
+      "name": "Reroute",
+      "note": "Power reaches the affected bus through the lower path."
+    }
+  ],
+  "neogrid": [
+    {
+      "time": 0,
+      "name": "Solar",
+      "note": "The far end of the feeder crosses the upper limit."
+    },
+    {
+      "time": 4,
+      "name": "Generic rule",
+      "note": "The inverters respond. Several buses remain above the band."
+    },
+    {
+      "time": 8,
+      "name": "Learned rule",
+      "note": "The learned rule changes reactive power more sharply."
+    },
+    {
+      "time": 11,
+      "name": "Equilibrium",
+      "note": "All eight voltages settle inside the band in this example."
+    }
+  ],
+  "carbon": [
+    {
+      "time": 0,
+      "name": "Store",
+      "note": "The battery charges while grid emissions are low."
+    },
+    {
+      "time": 5,
+      "name": "Wait",
+      "note": "The battery can cover part of the evening demand."
+    },
+    {
+      "time": 9,
+      "name": "Discharge",
+      "note": "The building buys less from the grid when carbon is high."
+    },
+    {
+      "time": 14,
+      "name": "Study result",
+      "note": "The study compares $30 per tonne with cost-only dispatch."
+    }
+  ],
+  "battery": [
+    {
+      "time": 0,
+      "name": "Normal day",
+      "note": "On a typical day they achieve the same savings here."
+    },
+    {
+      "time": 5,
+      "name": "Shift demand",
+      "note": "MPC follows the forecast. The RL policy reacts to demand."
+    },
+    {
+      "time": 10,
+      "name": "Compare",
+      "note": "The reactive policy uses more of its stored energy."
+    },
+    {
+      "time": 13,
+      "name": "Trade-off",
+      "note": "The model-free controller takes much longer to train."
+    }
+  ]
+}

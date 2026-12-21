@@ -49,21 +49,25 @@ for (let r = 0; r < 4; r++) {
   <text x="296" y="204" class="t-b">Battery</text>
   <Tex tex={tex.soc} x={296} y={228} size={14} />
 
+  <g data-part="0">
   <!-- Energy flows -->
   <line x1="100" y1="106" x2="222" y2="74" class="s-blue" stroke-width="2" stroke-linecap="round"></line>
   <polygon points="229,72 220.4,69.6 222.6,78.3" class="f-blue"></polygon>
   <text x="156" y="78" class="t-sm" text-anchor="middle">buy</text>
-
+  </g>
+  <g data-part="1">
   <line x1="100" y1="148" x2="224" y2="203" class="s-blue" stroke-width="2" stroke-linecap="round"></line>
   <polygon points="231,206 224.8,198.5 221.1,206.7" class="f-blue"></polygon>
   <Tex tex={tex.charge} x={204} y={226} size={14} anchor="end" />
   <text x={204 - texWidth(tex.charge, 14) - 5} y="226" class="t-sm" text-anchor="end">charge,</text>
-
+  </g>
+  <g data-part="2">
   <line x1="260" y1="174" x2="260" y2="117" class="s-orange" stroke-width="2" stroke-linecap="round"></line>
   <polygon points="260,110 255.5,118 264.5,118" class="f-orange"></polygon>
   <text x="250" y="138" class="t-sm" text-anchor="end">discharge,</text>
   <Tex tex={tex.discharge} x={250} y={157} size={14} anchor="end" />
-
+  </g>
+  <g data-part="3">
   <!-- The question the paper asks -->
   <line x1="456" y1="150" x2="278" y2="150" class="ln-muted dash" stroke-width="1.4"></line>
   <polygon points="272,150 280,145.5 280,154.5" class="head-muted"></polygon>
@@ -81,4 +85,5 @@ for (let r = 0; r < 4; r++) {
   <text x="476" y="176" class="t-b">Model-based</text>
   <text x="476" y="194" class="t-xs t-muted">optimizes actions with</text>
   <text x="476" y="209" class="t-xs t-muted">a model of the system</text>
-</svg>
+  </g>
+  </svg>
