@@ -50,9 +50,7 @@ const roles: Record<string, string> = {
         <p>{topic.summary} {topic.focus}</p>
 
         <figure class="figure-frame">
-          <a href={`/publications/${topic.featured}/`} aria-label={`Open ${featured?.shortTitle}`}>
-            <PaperFigure name={topic.featured} />
-          </a>
+          <PaperFigure name={topic.featured} />
           <figcaption>
             <strong><a href={`/publications/${topic.featured}/`}>{featured?.shortTitle}</a> ({featured?.shortVenue} {featured?.year}).</strong>
             {" "}<span set:html={withTex(featured?.figureCaption ?? "")} />
