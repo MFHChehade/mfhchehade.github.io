@@ -1,4 +1,5 @@
 ---
+import Film from '../../components/figures/Film.astro';
 import Layout from '../../layouts/Layout.astro';
 import PaperFigure from '../../components/figures/PaperFigure.astro';
 import { withTex } from '../../components/figures/tex';
@@ -108,23 +109,17 @@ const scholarlyArticleJsonLd = {
       </figure>
     )}
 
-    {paper.video && (
-      <figure class="figure-frame paper-video">
-        <video
-          src={paper.video.src}
-          poster={paper.video.poster}
-          autoplay
-          muted
-          loop
-          playsinline
-          controls
-          preload="metadata"
-          aria-label={paper.video.label}
-        ></video>
-        <figcaption>
-          <strong>Animation.</strong> <span set:html={withTex(paper.video.caption)} />
-        </figcaption>
-      </figure>
+    {paper.video && <Film clip={paper.video} />}
+    {paper.slug === 'gpu-unit-commitment' && (
+      <section class="walkthrough">
+        <h2>Where the GPU saves time</h2>
+        <Film clip={{
+          src: '/videos/gpu-uc-pipeline.mp4',
+          poster: '/videos/gpu-uc-pipeline-poster.jpg',
+          label: 'A breakdown of the CPU and GPU solver times for a single 6,049-bus scenario',
+          caption: 'In the 6,049-bus example from Figure 6a, the CPU finishes the relaxation first. The GPU gives the crossover stage a better starting point. Crossover runs on the CPU in both cases and takes 109 seconds versus 325. Total time falls from 471 to 314 seconds.'
+        }} />
+      </section>
     )}
 
     <section class="section paper-grid">
@@ -223,19 +218,7 @@ const scholarlyArticleJsonLd = {
     max-width: 920px;
   }
 
-  .paper-video {
-    max-width: 560px;
-    margin-top: 1.5rem;
-  }
-
-  .paper-video video {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1 / 1;
-    border-radius: var(--radius-sm);
-    background: #fff;
-  }
+  .walkthrough { margin-top: 2rem }
 
   .paper-grid {
     display: grid;
