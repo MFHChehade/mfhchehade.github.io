@@ -148,6 +148,7 @@ export const publications: Publication[] = [
     links: [
       { label: "NeurIPS", href: "https://neurips.cc/virtual/2026/poster/148449" },
       { label: "arXiv", href: "https://arxiv.org/pdf/2408.08812v3" },
+      { label: "poster", href: "/TRAM-NeurIPS-2026-Poster.pdf" },
     ],
     cite: {
       key: "chehade2026tram",
